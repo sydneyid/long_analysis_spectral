@@ -114,7 +114,9 @@ def init_model_from_pretrained(model, pretrained_dir,
     """
     from torch_geometric.graphgym.checkpoint import MODEL_STATE
 
-    ckpt_file = get_final_pretrained_ckpt(osp.join(pretrained_dir, str(seed), 'ckpt'))
+    #ckpt_file = osp.join(ckpt_dir, f'{final_epoch}.ckpt') get_final_pretrained_ckpt(osp.join(pretrained_dir, str(seed)+ '.ckpt'))
+    ckpt_file = osp.join(pretrained_dir, str(seed)+ '.ckpt')
+    
     logging.info(f"[*] Loading from pretrained model: {ckpt_file}")
 
     ckpt = torch.load(ckpt_file, map_location=torch.device('cpu'))
